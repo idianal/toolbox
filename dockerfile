@@ -11,14 +11,13 @@ RUN apt update && \
     echo "idianal:idianal" | chpasswd && \
     usermod -aG sudo idianal && \
     git clone https://github.com/idianal/dotfiles.git /home/idianal/dotfiles && \
-    chmod 700 /home/idianal/dotfiles/dotfiles && \
-    /home/idianal/dotfiles/dotfiles --tag linux --file /home/idianal/dotfiles/config && \
     chown -R idianal:idianal /home/idianal
 
+COPY --chmod=755 entrypoint /usr/local/bin/entrypoint
+
 USER idianal
-
-WORKDIR /home/idianal/dotfiles
-RUN git pull
-
 WORKDIR /home/idianal
+RUN /home/idianal/dotfiles/dotfiles --tag unix --file /home/idianal/dotfiles/config
+
+ENTRYPOINT ["/usr/local/bin/entrypoint"]
 CMD ["bash"]
