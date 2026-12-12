@@ -14,6 +14,8 @@ Usage:
 # Build and push images to Docker Hub
 docker buildx build \
     --platform linux/amd64,linux/arm64 \
+    --pull \
+    --no-cache \
     -t idianal/toolbox:latest \
     -t idianal/toolbox:<version> \
     --push \

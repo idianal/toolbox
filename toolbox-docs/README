@@ -1,6 +1,6 @@
-= toolbox-latex
+= toolbox-docs
 Al Idian <al.idian@acm.org>
-:description: Containerized development environments with LaTeX
+:description: Containerized development environments with Typst
 
 The latest image is compatible with:
 
@@ -14,12 +14,13 @@ Usage:
 # Build and push images to Docker Hub
 docker buildx build \
     --platform linux/amd64,linux/arm64 \
-    -t idianal/toolbox-latex:latest \
-    -t idianal/toolbox-latex:<version> \
+    --pull \
+    -t idianal/toolbox-docs:latest \
+    -t idianal/toolbox-docs:<version> \
     --push \
     -f dockerfile \
     .
 
-# Start a toolbox container using Docker
-docker run --rm -it idianal/toolbox-latex
+# Start a toolbox-docs container using Docker
+docker run --rm -it idianal/toolbox-docs
 ----

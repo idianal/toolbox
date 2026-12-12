@@ -5,7 +5,7 @@
 DOTFILES="$HOME/dotfiles"
 
 if timeout 10 git -C "$DOTFILES" pull --ff-only --quiet; then
-    "$DOTFILES/dotfiles" --tag unix --file "$DOTFILES/config" >/dev/null
+    "$DOTFILES/dotfiles" --tag base --file "$DOTFILES/config" >/dev/null
 else
     echo "entrypoint: could not update dotfiles; using the copy built into the image" >&2
 fi

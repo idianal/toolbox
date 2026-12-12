@@ -17,7 +17,7 @@ COPY --chmod=755 entrypoint /usr/local/bin/entrypoint
 
 USER idianal
 WORKDIR /home/idianal
-RUN /home/idianal/dotfiles/dotfiles --tag unix --file /home/idianal/dotfiles/config
+RUN /home/idianal/dotfiles/dotfiles --tag base --file /home/idianal/dotfiles/config
 
 ENTRYPOINT ["/usr/local/bin/entrypoint"]
 CMD ["bash"]
